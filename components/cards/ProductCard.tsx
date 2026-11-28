@@ -13,10 +13,10 @@ type Props = {
   image: ImageAsset;
 };
 
-/** Own-product card: same frame as a demo card, no demo label, links out. */
+/** Own-product card: same frame as a demo card, no demo label. The address link covers the whole card. */
 export function ProductCard({ title, text, href, hostParts, image }: Props) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-card border border-line bg-white transition-colors hover:border-teal-700">
+    <article className="relative flex flex-col overflow-hidden rounded-card border border-line bg-white transition-colors hover:border-teal-700 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-[3px] has-[:focus-visible]:outline-teal-700">
       <div className="border-b border-line bg-surface p-3">
         <ScreenshotFrame
           image={image}
@@ -30,7 +30,7 @@ export function ProductCard({ title, text, href, hostParts, image }: Props) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-auto inline-flex min-h-[44px] min-w-0 items-center gap-1.5 self-start text-[17px] font-semibold text-teal-700 underline underline-offset-4 [overflow-wrap:break-word] hover:text-navy-900"
+          className="mt-auto inline-flex min-h-[44px] min-w-0 items-center gap-1.5 self-start text-[17px] font-semibold text-teal-700 underline underline-offset-4 [overflow-wrap:break-word] hover:text-navy-900 after:absolute after:inset-0 after:rounded-card focus-visible:outline-none"
         >
           <span className="min-w-0">
             {hostParts.map((part, i) => (

@@ -24,6 +24,9 @@ const BLOCKS = [
   { col: 3, row: 3, at: 2, teal: false },
 ] as const;
 
+/** Pause between steps when a fast scroll passes several at once. */
+const WALK_MS = 160;
+
 function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
@@ -39,9 +42,9 @@ function useReducedMotion() {
 /**
  * "One application, then a platform". Six blocks fill as the reader scrolls
  * through the four steps: block 3 at step 2, blocks 5 and 6 at step 3 (the
- * right-hand column, teal on top) and blocks 1, 2 and 4 at step 4. Driven by
- * IntersectionObserver. With reduced motion every block is filled and nothing
- * animates. The numbered buttons jump to a step.
+ * right-hand column, teal on top) and blocks 1, 2 and 4 at step 4. With
+ * reduced motion every block is filled and nothing animates. The numbered
+ * buttons and the step cards select a step in place.
  */
 export function Staircase({ steps, variant, getLabel }: Props) {
   const [step, setStep] = useState(1);
@@ -49,30 +52,62 @@ export function Staircase({ steps, variant, getLabel }: Props) {
   const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
   const fill = reduced ? 4 : step;
 
+  // The step the reader has scrolled to, and the step on show. When a fast
+  // scroll passes more than one card at once, the step on show walks there one
+  // step at a time, so every step is seen in order.
+  const targetRef = useRef(1);
+  const shownRef = useRef(1);
+  const timerRef = useRef<number>(0);
+
   useEffect(() => {
-    if (!("IntersectionObserver" in window)) {
-      setStep(4);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setStep(Number((entry.target as HTMLElement).dataset.step));
-          }
-        }
-      },
-      { rootMargin: "-42% 0px -42% 0px", threshold: 0 },
-    );
-    for (const el of stepRefs.current) if (el) observer.observe(el);
-    return () => observer.disconnect();
+    // The scrolled-to step is the last card whose top has passed the middle of
+    // the viewport, read on every scroll frame. A clicked step stays selected
+    // until scrolling moves the reader into a different step.
+    let frame = 0;
+    let lastFromScroll = 0;
+    const walk = () => {
+      timerRef.current = 0;
+      const target = targetRef.current;
+      const shown = shownRef.current;
+      if (shown === target) return;
+      const next = shown + (target > shown ? 1 : -1);
+      shownRef.current = next;
+      setStep(next);
+      if (next !== target) timerRef.current = window.setTimeout(walk, WALK_MS);
+    };
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight / 2;
+      let current = 1;
+      stepRefs.current.forEach((el, i) => {
+        if (el && el.getBoundingClientRect().top <= line) current = i + 1;
+      });
+      if (current !== lastFromScroll) {
+        lastFromScroll = current;
+        targetRef.current = current;
+        if (!timerRef.current) walk();
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+      window.clearTimeout(timerRef.current);
+    };
   }, []);
 
-  function jump(index: number) {
-    stepRefs.current[index]?.scrollIntoView({
-      behavior: reduced ? "auto" : "smooth",
-      block: "center",
-    });
+  /** Select a step from a number button or a card, without moving the page. */
+  function select(index: number) {
+    window.clearTimeout(timerRef.current);
+    timerRef.current = 0;
+    shownRef.current = index + 1;
+    targetRef.current = index + 1;
     setStep(index + 1);
   }
 
@@ -124,7 +159,7 @@ export function Staircase({ steps, variant, getLabel }: Props) {
                   type="button"
                   aria-label={staircase.stepButton(i + 1, s.title)}
                   aria-current={current ? "step" : undefined}
-                  onClick={() => jump(i)}
+                  onClick={() => select(i)}
                   className={cx(
                     "h-11 w-11 cursor-pointer rounded-control border-[1.5px] border-navy-900 text-[18px] font-bold hover:shadow-[0_0_0_2px_#1094a3] active:translate-y-px",
                     current ? "bg-navy-900 text-white" : "bg-white text-navy-900",
@@ -152,6 +187,17 @@ export function Staircase({ steps, variant, getLabel }: Props) {
               {i + 1}
             </span>
           );
+          const title = (
+            <button
+              type="button"
+              aria-current={current ? "step" : undefined}
+              onClick={() => select(i)}
+              className="cursor-pointer border-0 bg-transparent p-0 text-left font-[inherit] text-inherit after:absolute after:inset-[-2px] after:rounded-card focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-offset-[3px] focus-visible:after:outline-teal-700"
+            >
+              <span className="sr-only">{i + 1}. </span>
+              {s.title}
+            </button>
+          );
           return (
             <li
               key={s.title}
@@ -160,8 +206,8 @@ export function Staircase({ steps, variant, getLabel }: Props) {
               }}
               data-step={i + 1}
               className={cx(
-                "rounded-card border-2 bg-white transition-colors duration-300",
-                current ? "border-teal-700" : "border-line",
+                "relative rounded-card border-2 bg-white transition-colors duration-300",
+                current ? "border-teal-700" : "border-line hover:border-ink-500",
                 variant === "home"
                   ? "flex items-center gap-4 p-[clamp(16px,2vw,24px)]"
                   : "flex min-h-[200px] flex-col gap-3.5 p-[clamp(20px,2.6vw,32px)] three:min-h-[clamp(220px,40vh,340px)]",
@@ -172,8 +218,7 @@ export function Staircase({ steps, variant, getLabel }: Props) {
                   {number}
                   <div className="flex min-w-0 flex-col gap-1">
                     <h3 className="m-0 text-[clamp(20px,2vw,22px)] font-semibold leading-[1.3] text-navy-900">
-                      <span className="sr-only">{i + 1}. </span>
-                      {s.title}
+                      {title}
                     </h3>
                     <p className="m-0">{s.text}</p>
                   </div>
@@ -183,8 +228,7 @@ export function Staircase({ steps, variant, getLabel }: Props) {
                   <div className="flex items-center gap-3.5">
                     {number}
                     <h3 className="m-0 text-[clamp(22px,2.2vw,26px)] font-semibold leading-[1.3] text-navy-900">
-                      <span className="sr-only">{i + 1}. </span>
-                      {s.title}
+                      {title}
                     </h3>
                   </div>
                   <p className="m-0">{s.text}</p>

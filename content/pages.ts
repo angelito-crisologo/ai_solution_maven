@@ -69,7 +69,13 @@ export type IconName =
   | "mail"
   | "table";
 
-export type Card = { readonly title: string; readonly text: string; readonly icon: IconName };
+export type Card = {
+  readonly title: string;
+  readonly text: string;
+  readonly icon: IconName;
+  /** When set, the whole card links here. */
+  readonly href?: string;
+};
 
 /** The navy "Cost and your IT team" band on Home and Services. */
 export const costBand = {
@@ -134,16 +140,19 @@ export const home = {
         icon: "map",
         title: "Plan",
         text: "Digital workplace strategy. I look at the tools you use now, where time is lost and what to change first.",
+        href: "/services#consulting",
       },
       {
         icon: "blocks",
         title: "Build",
         text: "Bespoke applications. Power Platform and custom web applications, built around how your team works.",
+        href: "/services#build",
       },
       {
         icon: "check-circle",
         title: "Prove",
         text: "Start with one application. A fixed price for the first one, with running costs stated up front.",
+        href: "/how-i-work",
       },
     ] satisfies Card[],
     link: { label: "See all services", href: "/services" },

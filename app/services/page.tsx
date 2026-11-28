@@ -17,7 +17,7 @@ export default function ServicesPage() {
     <>
       <PageIntro heading={services.heading} intro={services.intro} />
 
-      <Section labelledBy="h-consult" tone="surface">
+      <Section id="consulting" labelledBy="h-consult" tone="surface">
         <h2 id="h-consult" className={h2Class}>
           {consulting.heading}
         </h2>
@@ -28,7 +28,7 @@ export default function ServicesPage() {
         </div>
       </Section>
 
-      <Section labelledBy="h-build">
+      <Section id="build" labelledBy="h-build">
         <h2 id="h-build" className={h2Class}>
           {build.heading}
         </h2>
