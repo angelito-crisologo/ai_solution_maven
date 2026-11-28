@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CheckList } from "@/components/blocks/CheckList";
+import { CostBand } from "@/components/blocks/CostBand";
 import { PageIntro } from "@/components/blocks/PageIntro";
 import { Section } from "@/components/blocks/Section";
 import { ServiceCard } from "@/components/cards/ServiceCard";
@@ -11,7 +11,7 @@ import { h2Class } from "@/lib/ui";
 export const metadata: Metadata = pageMetadata(meta.services);
 
 export default function ServicesPage() {
-  const { consulting, build, costs, itTeam, ctaBand } = services;
+  const { consulting, build, ctaBand } = services;
 
   return (
     <>
@@ -39,21 +39,9 @@ export default function ServicesPage() {
         </div>
       </Section>
 
-      <Section
-        tone="surface"
-        innerClassName="grid grid-cols-1 gap-[clamp(40px,5vw,64px)] two:grid-cols-2"
-      >
-        <div className="flex flex-col gap-4">
-          <h2 className={h2Class}>{costs.heading}</h2>
-          <p className="m-0">{costs.text}</p>
-        </div>
-        <div className="flex flex-col gap-5">
-          <h2 className={h2Class}>{itTeam.heading}</h2>
-          <CheckList items={itTeam.items} />
-        </div>
-      </Section>
+      <CostBand />
 
-      <CtaBand heading={ctaBand.heading} text={ctaBand.text} />
+      <CtaBand heading={ctaBand.heading} text={ctaBand.text} tone="light" location="services_band" />
     </>
   );
 }

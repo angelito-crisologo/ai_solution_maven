@@ -16,11 +16,11 @@ type Props = {
 /** Own-product card: same frame as a demo card, no demo label, links out. */
 export function ProductCard({ title, text, href, hostParts, image }: Props) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-card border border-line bg-white">
+    <article className="flex flex-col overflow-hidden rounded-card border border-line bg-white transition-colors hover:border-teal-700">
       <div className="border-b border-line bg-surface p-3">
         <ScreenshotFrame
           image={image}
-          sizes="(min-width: 1000px) 456px, (min-width: 720px) 46vw, 92vw"
+          sizes="(min-width: 1180px) 530px, (min-width: 720px) 46vw, 92vw"
         />
       </div>
       <div className="flex flex-1 flex-col gap-3 p-6">

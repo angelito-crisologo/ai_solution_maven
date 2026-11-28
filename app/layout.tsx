@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { GA4Scripts } from "@/components/analytics/GA4Scripts";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { PhoneBookingBar } from "@/components/layout/PhoneBookingBar";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { meta } from "@/content/pages";
 import { site } from "@/content/site";
@@ -69,6 +70,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <PhoneBookingBar />
         <script
           type="application/ld+json"
           // Static object built from /content; no user input.

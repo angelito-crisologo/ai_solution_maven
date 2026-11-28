@@ -55,15 +55,39 @@ export const meta = {
 
 // -------------------------------------------------------------- Shared bits
 
-/** The "one application, then a platform" diagram. */
-export const diagram = {
-  label:
-    "One teal block for the first application, then the full staircase of six blocks for the platform.",
-  first: "One application",
-  then: "Then a platform",
-} as const;
+/** Line icons from the design export, by name. Drawn in components/Icons. */
+export type IconName =
+  | "map"
+  | "blocks"
+  | "check-circle"
+  | "clipboard"
+  | "process"
+  | "flag"
+  | "browser"
+  | "plus"
+  | "keyboard"
+  | "mail"
+  | "table";
 
-export type Card = { readonly title: string; readonly text: string };
+export type Card = { readonly title: string; readonly text: string; readonly icon: IconName };
+
+/** The navy "Cost and your IT team" band on Home and Services. */
+export const costBand = {
+  heading: "Cost and your IT team",
+  costs: {
+    heading: "Costs, stated up front",
+    text: "The first application has a fixed price. I tell you the running costs before you commit, such as licences and hosting. Nothing is hidden in the build price.",
+  },
+  itTeam: {
+    heading: "For your IT team",
+    items: [
+      "I work in your tenant, under your identity and security policies.",
+      "Development, test and production are kept separate.",
+      "Licensing is listed before the build starts.",
+      "You get documentation and a handover, so your team can own the result.",
+    ],
+  },
+} as const;
 
 // -------------------------------------------------------------------- Home
 
@@ -74,55 +98,60 @@ export const home = {
     offer:
       "I help Australian organisations plan a digital workplace, then build the applications that put it into practice. I work on the Microsoft platform, and with custom web applications where they fit better.",
     secondaryButton: { label: "See the demos", href: "/work#demos" },
-    /** Caption beside the demo label on the hero image. */
-    imageCaption: "Leave management",
-    image: {
-      src: "/images/demo-leave-01.png",
-      alt: "Overview of leave balances and recent requests for one employee.",
-      width: 1600,
-      height: 1000,
-    } satisfies ImageAsset,
   },
+  /**
+   * The deck's friction paragraph, split into three cards as the design
+   * revision asked, using only words already in it.
+   */
   friction: {
     heading: "Where the friction usually is",
-    text: "If your team re-keys data, chases approvals by email or keeps the real record in a spreadsheet, that is where I would look first. These are everyday challenges, not faults. A small, well-built application often removes most of them.",
+    cards: [
+      { icon: "keyboard", text: "Your team re-keys data." },
+      { icon: "mail", text: "Your team chases approvals by email." },
+      { icon: "table", text: "Your team keeps the real record in a spreadsheet." },
+    ] as readonly { icon: IconName; text: string }[],
+    lead: "That is where I would look first.",
+    text: "These are everyday challenges, not faults. A small, well-built application often removes most of them.",
+  },
+  /** Step titles and short lines from How I work, as in the design revision. */
+  starts: {
+    heading: "How it starts",
+    steps: [
+      { title: "Discovery", text: "I look at the current process, the tools and the data." },
+      {
+        title: "Platform foundation",
+        text: "I set up development, test and production environments, once, for reuse.",
+      },
+      { title: "First application", text: "One application, at a fixed price, built and handed over." },
+      { title: "Roadmap", text: "A roadmap for what comes next, if you want one." },
+    ],
+    link: { label: "How I work", href: "/how-i-work" },
   },
   help: {
     heading: "Three ways I help",
     cards: [
       {
+        icon: "map",
         title: "Plan",
         text: "Digital workplace strategy. I look at the tools you use now, where time is lost and what to change first.",
       },
       {
+        icon: "blocks",
         title: "Build",
         text: "Bespoke applications. Power Platform and custom web applications, built around how your team works.",
       },
       {
+        icon: "check-circle",
         title: "Prove",
         text: "Start with one application. A fixed price for the first one, with running costs stated up front.",
       },
     ] satisfies Card[],
-    /** Index of the card whose marker is teal (the first application). */
-    accent: 2,
     link: { label: "See all services", href: "/services" },
   },
-  demos: {
-    heading: "Three demos you can look at now.",
-    text: "I built these with synthetic data to show how I work. They are not client systems.",
-    link: { label: "See all work", href: "/work" },
-  },
-  starts: {
-    heading: "How it starts",
-    steps: [
-      "A free intro call. We talk about where the friction is.",
-      "A short discovery. I look at how the work is done today.",
-      "One application, at a fixed price, built and handed over.",
-      "A roadmap for what comes next, if you want one.",
-    ],
-    /** Index of the step whose number block is teal. */
-    accent: 2,
-    link: { label: "How I work", href: "/how-i-work" },
+  demosLink: {
+    sectionLabel: "Demos and products",
+    label: "See all the demos and my own products",
+    href: "/work",
   },
 } as const;
 
@@ -136,18 +165,22 @@ export const services = {
     heading: "Consulting",
     cards: [
       {
+        icon: "map",
         title: "Digital workplace strategy",
         text: "A plain view of how your people work, what tools they use and what to change first.",
       },
       {
+        icon: "clipboard",
         title: "Platform assessment",
         text: "A review of what you already license and use on the Microsoft platform, and what you could do with it.",
       },
       {
+        icon: "process",
         title: "Process improvement",
         text: "I map one process end to end and find where time and effort are lost.",
       },
       {
+        icon: "flag",
         title: "Roadmap",
         text: "A short, ordered plan of the applications worth building, with rough costs.",
       },
@@ -157,31 +190,21 @@ export const services = {
     heading: "Build",
     cards: [
       {
+        icon: "blocks",
         title: "Power Platform applications",
         text: "Power Apps, Power Automate, Dataverse and Power BI, built inside your Microsoft tenant.",
       },
       {
+        icon: "browser",
         title: "Custom web applications",
         text: "When a standard platform is not the right fit, I build a web application to match the job.",
       },
       {
+        icon: "plus",
         title: "AI as an add-on",
         text: "An assistant or automation added to an application where it helps. It is never the starting point.",
       },
     ] satisfies Card[],
-  },
-  costs: {
-    heading: "Costs, stated up front",
-    text: "The first application has a fixed price. I tell you the running costs before you commit, such as licences and hosting. Nothing is hidden in the build price.",
-  },
-  itTeam: {
-    heading: "For your IT team",
-    items: [
-      "I work in your tenant, under your identity and security policies.",
-      "Development, test and production are kept separate.",
-      "Licensing is listed before the build starts.",
-      "You get documentation and a handover, so your team can own the result.",
-    ],
   },
   ctaBand: {
     heading: "Not sure which half you need?",
@@ -274,7 +297,7 @@ export const work = {
         /** Shown with break points so it wraps cleanly on a phone. */
         hostParts: ["plansight.", "aisolutionmaven.", "com"],
         image: {
-          src: "/images/product-plansight.png",
+          src: "/images/product-plansight.webp",
           alt: "PlanSight AI showing project health and key insights for an uploaded plan.",
           width: 968,
           height: 605,
@@ -286,7 +309,7 @@ export const work = {
         href: "https://scrumready.aisolutionmaven.com",
         hostParts: ["scrumready.", "aisolutionmaven.", "com"],
         image: {
-          src: "/images/product-scrumready.png",
+          src: "/images/product-scrumready.webp",
           alt: "ScrumReady quiz question with the correct answer highlighted and a short explanation.",
           width: 1192,
           height: 745,
@@ -317,16 +340,24 @@ export const about = {
   bio: [
     "I started as a software developer and moved into leading delivery, so I have seen applications from both sides: the code, and the business that has to live with it.",
     [
-      "Over more than 20 years ",
-      ph("confirm the number of years"),
-      " I have built and delivered business systems in banking and enterprise software. I have led development, test and support teams, and run programs through regulated change. More recently I built Power Platform applications inside a bank to replace spreadsheet and email tracking. ",
+      "Over more than 20 years I have built and delivered business systems in banking and enterprise software. I have led development, test and support teams, and run programs through regulated change. More recently I built Power Platform applications inside a bank to replace spreadsheet and email tracking. ",
       ph("confirm this is within what my former employer allows"),
     ],
     "I now work independently from Adelaide. I help organisations plan a digital workplace and build the first application that proves it. I hold PMP, CSM and PSM I certifications and a Bachelor of Science in Computer Science.",
   ] as readonly RichText[],
-  /** Short bio, for Home and social cards. */
-  shortBio:
-    "I am a software developer who moved into delivery leadership. Over more than 20 years I have built and shipped business systems in banking and enterprise software. I now help organisations plan a digital workplace and build the first application that proves it.",
+  /** The strip under the bio. Words from the standard bio. */
+  facts: {
+    label: "Facts",
+    items: [
+      {
+        title: ["More than 20 years ", ph("confirm")],
+        text: "banking and enterprise software",
+      },
+      { title: "Adelaide", text: "I now work independently" },
+      { title: "PMP, CSM and PSM I", text: "certifications" },
+      { title: "Bachelor of Science", text: "Computer Science" },
+    ] as readonly { title: RichText; text: string }[],
+  },
   lines: {
     heading: "How I work, in one line each",
     items: [
@@ -358,7 +389,14 @@ export const contact = {
   heading: "Book an introductory call.",
   intro:
     "Tell me where your team loses time. I will tell you whether one application could help. The call is free, and there is no obligation.",
-  bookingNote: "If the times do not suit, use the form.",
+  booking: {
+    heading: "Book an intro call",
+    note: "If the times do not suit, use the form.",
+    /** Accessible name for the inline Cal.com calendar. */
+    embedLabel: "Booking calendar",
+    loading: "Loading the booking calendar…",
+    failed: "The booking calendar did not load. Use the button to book on Cal.com.",
+  },
   formHeading: "Form",
   details: {
     heading: "Details",

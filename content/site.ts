@@ -15,10 +15,11 @@ export const site = {
   skipLink: "Skip to main content",
   privacyLabel: "Privacy",
   demoLabel: "Demo, synthetic data",
-  /** Every call to action. */
+  /**
+   * Every call to action, including the header button and the phone bar.
+   * The build prompt overrides the deck's "Book a call" for the header.
+   */
   ctaLabel: "Book an intro call",
-  /** The single header button. */
-  navButton: "Book a call",
   menu: {
     open: "Open menu",
     close: "Close menu",

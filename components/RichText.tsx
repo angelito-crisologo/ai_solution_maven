@@ -3,7 +3,7 @@ import type { RichText as RichTextValue } from "@/content/types";
 import { Placeholder } from "./Placeholder";
 
 /** Renders copy from /content: plain text, inline links and placeholders. */
-export function RichText({ value, chipNowrap = false }: { value: RichTextValue; chipNowrap?: boolean }) {
+export function RichText({ value }: { value: RichTextValue }) {
   if (typeof value === "string") return <>{value}</>;
   return (
     <>
@@ -13,9 +13,7 @@ export function RichText({ value, chipNowrap = false }: { value: RichTextValue; 
         }
         if ("placeholder" in segment) {
           return (
-            <Placeholder key={i} nowrap={chipNowrap}>
-              {segment.placeholder}
-            </Placeholder>
+            <Placeholder key={i}>{segment.placeholder}</Placeholder>
           );
         }
         return (

@@ -1,11 +1,14 @@
 import type { ImageAsset } from "./types";
 
 /**
- * Credential tiles. Badges are shown as supplied, with no certification
- * numbers. Links go to the issuer's verification page.
+ * Credentials. Badges are shown as supplied, with no certification numbers.
+ * Links go to the issuer's verification page. The same links are used by the
+ * tiles on About and the strip under the Home hero.
  */
 
 export type Credential = {
+  /** Short name, as in the Home strip. */
+  readonly short: string;
   readonly name: string;
   readonly issuer: string;
   readonly linkLabel: string;
@@ -15,6 +18,7 @@ export type Credential = {
 
 export const credentials: readonly Credential[] = [
   {
+    short: "PMP",
     name: "PMP, Project Management Professional",
     issuer: "Project Management Institute",
     linkLabel: "Verify on Credly",
@@ -27,6 +31,7 @@ export const credentials: readonly Credential[] = [
     },
   },
   {
+    short: "CSM",
     name: "CSM, Certified ScrumMaster",
     issuer: "Scrum Alliance",
     linkLabel: "Verify the badge",
@@ -39,6 +44,7 @@ export const credentials: readonly Credential[] = [
     },
   },
   {
+    short: "PSM I",
     name: "PSM I, Professional Scrum Master I",
     issuer: "Scrum.org",
     linkLabel: "Verify on Credly",
@@ -55,4 +61,6 @@ export const credentials: readonly Credential[] = [
 export const credentialsCopy = {
   heading: "Certified, and checkable.",
   text: "PMP, CSM and PSM I. Each badge links to the issuer.",
+  /** Accessible name for a strip badge, e.g. "PMP, Project Management Institute". */
+  stripLabel: (c: Credential) => `${c.short}, ${c.issuer} (opens in a new tab)`,
 } as const;

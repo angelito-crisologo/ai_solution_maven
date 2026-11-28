@@ -21,6 +21,14 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Below 1024 px the sticky booking bar (about 69 px) sits at the bottom of
+     the screen. Keep focused and scrolled-to content clear of it. */
+  @media (max-width: 1023.98px) {
+    html {
+      scroll-padding-bottom: 88px;
+    }
+  }
+
   body {
     margin: 0;
     background: #ffffff;

@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/blocks/PageIntro";
 import { Section } from "@/components/blocks/Section";
-import { DemoCard } from "@/components/cards/DemoCard";
 import { ProductCard } from "@/components/cards/ProductCard";
+import { DemoShowcase } from "@/components/demo/DemoShowcase";
 import { CtaBand } from "@/components/layout/CtaBand";
-import { demos } from "@/content/demos";
 import { meta, work } from "@/content/pages";
 import { pageMetadata } from "@/lib/metadata";
 import { h2Class } from "@/lib/ui";
@@ -16,16 +15,19 @@ export default function WorkPage() {
     <>
       <PageIntro heading={work.heading} intro={work.intro} />
 
-      <Section id="demos" labelledBy="h-demos" tone="surface">
-        <h2 id="h-demos" className={h2Class}>
-          {work.demos.heading}
-        </h2>
-        <p className="m-0 rounded-control border border-teal-700 bg-teal-50 px-5 py-4 font-semibold text-navy-900">
-          {work.demos.banner}
-        </p>
-        {demos.map((demo) => (
-          <DemoCard key={demo.id} demo={demo} variant="full" />
-        ))}
+      <Section
+        id="demos"
+        labelledBy="h-demos"
+        tone="surface"
+        innerClassName="flex flex-col gap-[clamp(20px,3vw,32px)]"
+      >
+        <div className="flex flex-col gap-2">
+          <h2 id="h-demos" className={h2Class}>
+            {work.demos.heading}
+          </h2>
+          <p className="m-0 max-w-[80ch] text-small text-ink-500">{work.demos.banner}</p>
+        </div>
+        <DemoShowcase variant="work" />
       </Section>
 
       <Section labelledBy="h-products">
@@ -35,14 +37,19 @@ export default function WorkPage() {
           </h2>
           <p className="m-0">{work.products.text}</p>
         </div>
-        <div className="grid max-w-[960px] grid-cols-1 gap-card-gap two:grid-cols-2">
+        <div className="grid grid-cols-1 items-stretch gap-card-gap two:grid-cols-2">
           {work.products.items.map((product) => (
             <ProductCard key={product.title} {...product} />
           ))}
         </div>
       </Section>
 
-      <CtaBand eyebrow={work.ctaBand.eyebrow} heading={work.ctaBand.heading} text="" />
+      <CtaBand
+        eyebrow={work.ctaBand.eyebrow}
+        heading={work.ctaBand.heading}
+        text=""
+        location="work_band"
+      />
     </>
   );
 }

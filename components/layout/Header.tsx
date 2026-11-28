@@ -14,7 +14,7 @@ function isCurrent(pathname: string, href: string) {
 
 /**
  * Site header. Full link row from 1024 px; below that the links move into a
- * menu and the "Book a call" button stays visible. The menu closes on
+ * menu and the "Book an intro call" button stays visible. The menu closes on
  * Escape (focus returns to the toggle) and on navigation. It traps nothing.
  */
 export function Header() {
@@ -49,7 +49,7 @@ export function Header() {
           <Link href="/" className="rounded-tag no-underline">
             <Logo size={32} />
           </Link>
-          <div className="flex items-center gap-7 text-[16px] font-medium">
+          <div className="flex items-center gap-6 text-[16px] font-medium">
             {site.nav.map((item) => {
               const current = isCurrent(pathname, item.href);
               return (
@@ -72,7 +72,7 @@ export function Header() {
               location="header"
               className={btnHeader}
             >
-              {site.navButton}
+              {site.ctaLabel}
             </BookingLink>
           </div>
         </div>
@@ -81,14 +81,14 @@ export function Header() {
         <div className="nav:hidden">
           <div className="flex items-center justify-between gap-2 px-4 py-2.5">
             <Link href="/" className="min-w-0 rounded-tag no-underline">
-              <Logo size={28} />
+              <Logo size="compact" />
             </Link>
             <div className="flex flex-none items-center gap-1.5">
               <BookingLink
                 location="header"
                 className={btnHeaderSmall}
               >
-                {site.navButton}
+                {site.ctaLabel}
               </BookingLink>
               <button
                 ref={toggleRef}
