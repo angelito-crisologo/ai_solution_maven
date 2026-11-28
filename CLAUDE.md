@@ -15,6 +15,11 @@ The one action the site drives is booking an intro call.
 - Tokens: `tailwind.config.ts` and `app/globals.css` (from the Claude Design export).
 - Button and link recipes: `lib/ui.ts`. Booking link: `lib/booking.ts` (`NEXT_PUBLIC_BOOKING_URL`).
 - Contact API: `app/api/contact/route.ts`, rules in `lib/contact/`, tests in `lib/contact/__tests__/`.
+- Interactions (client components): demo viewer and lightbox `components/demo/`, staircase
+  `components/staircase/`, IT accordion `components/blocks/Accordion.tsx`, Cal.com inline embed
+  `components/contact/BookingEmbed.tsx` (lazy, fixed height, plain button as fallback), phone
+  booking bar `components/layout/PhoneBookingBar.tsx` (below 1024 px, not on Privacy).
+- Screenshots are WebP in `public/images/`; next/image resizes them. Badges stay as supplied PNGs.
 
 ## Design tokens
 - Navy 900 `#132440` headings and bands; Ink 700 `#3d4a5f` body; Ink 500 `#5b6779` help text.

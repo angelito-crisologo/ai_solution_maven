@@ -159,6 +159,8 @@ export function BookingEmbed() {
         ref={boxRef}
         aria-label={booking.embedLabel}
         role="region"
+        // Scrolls inside the fixed box, so it must be reachable by keyboard.
+        tabIndex={0}
         className="h-full w-full overflow-y-auto"
       />
       {state !== "ready" ? (

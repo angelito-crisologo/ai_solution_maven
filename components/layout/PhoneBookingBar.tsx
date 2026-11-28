@@ -18,10 +18,13 @@ export function PhoneBookingBar() {
   const pathname = usePathname() ?? "/";
   if (HIDDEN_ON.has(pathname)) return null;
   return (
-    <div className="sticky bottom-0 z-20 border-t border-line bg-white px-4 py-2.5 nav:hidden">
+    <aside
+      aria-label={site.ctaLabel}
+      className="sticky bottom-0 z-20 border-t border-line bg-white px-4 py-2.5 nav:hidden"
+    >
       <BookingLink location="phone_bar" className={cx(btnPrimary, "flex w-full")}>
         {site.ctaLabel}
       </BookingLink>
-    </div>
+    </aside>
   );
 }
