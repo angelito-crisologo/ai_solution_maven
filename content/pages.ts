@@ -1,4 +1,4 @@
-import { link, ph, type ImageAsset, type PageMeta, type RichText } from "./types";
+import { link, type ImageAsset, type PageMeta, type RichText } from "./types";
 import { site } from "./site";
 
 /**
@@ -274,7 +274,7 @@ export const howIWork = {
       },
       {
         q: "Who owns it?",
-        a: ["You do. ", ph("confirm that matches your terms")] as RichText,
+        a: "You do.",
       },
       {
         q: "What happens when you finish?",
@@ -349,8 +349,7 @@ export const about = {
   bio: [
     "I started as a software developer and moved into leading delivery, so I have seen applications from both sides: the code, and the business that has to live with it.",
     [
-      "Over more than 20 years I have built and delivered business systems in banking and enterprise software. I have led development, test and support teams, and run programs through regulated change. More recently I built Power Platform applications inside a bank to replace spreadsheet and email tracking. ",
-      ph("confirm this is within what my former employer allows"),
+      "Over more than 20 years I have built and delivered business systems in banking and enterprise software. I have led development, test and support teams, and run programs through regulated change. More recently I built Power Platform applications inside a bank to replace spreadsheet and email tracking.",
     ],
     "I now work independently from Adelaide. I help organisations plan a digital workplace and build the first application that proves it. I hold PMP, CSM and PSM I certifications and a Bachelor of Science in Computer Science.",
   ] as readonly RichText[],
@@ -359,7 +358,7 @@ export const about = {
     label: "Facts",
     items: [
       {
-        title: ["More than 20 years ", ph("confirm")],
+        title: "More than 20 years",
         text: "banking and enterprise software",
       },
       { title: "Adelaide", text: "I now work independently" },
@@ -379,15 +378,13 @@ export const about = {
     heading: "Experience",
     items: [
       [
-        "Software development and delivery in banking and enterprise software, across Asia, Australia and the US. ",
-        ph("confirm"),
+        "Software development and delivery in banking and enterprise software, across Asia, Australia and the US.",
       ],
       "Leading development, test and support teams.",
       [
-        "Power Platform applications built inside a bank. ",
-        ph("confirm"),
+        "Power Platform applications built inside a bank.",
       ],
-      ["Independent since ", ph("year to supply"), "."],
+      "Independent since 2024.",
     ] as readonly RichText[],
   },
 } as const;
@@ -433,9 +430,7 @@ export const contact = {
     success: {
       heading: "Message sent",
       text: [
-        "Thanks. I have your message and will reply within ",
-        ph("two business days, confirm"),
-        ".",
+        "Thanks. I have your message and will reply within two business days.",
       ] as RichText,
       again: "Send another message",
     },
@@ -455,7 +450,7 @@ export const contact = {
 export const privacy = {
   heading: "Privacy policy",
   lastUpdatedLabel: "Last updated:",
-  lastUpdated: [ph("date at launch")] as RichText,
+  lastUpdated: "29 November 2026" as RichText,
   sections: [
     {
       heading: "Who I am.",
@@ -479,7 +474,7 @@ export const privacy = {
     },
     {
       heading: "How long I keep it.",
-      text: [ph("period to confirm, for example 24 months after our last contact")],
+      text: "I keep form messages and booking details for 24 months after our last contact, then delete them.",
     },
     {
       heading: "Your choices.",
