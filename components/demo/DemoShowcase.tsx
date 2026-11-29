@@ -56,6 +56,22 @@ export function DemoShowcase({ variant }: Props) {
     tabRefs.current[next]?.focus();
   }
 
+  const viewerRef = useRef<HTMLDivElement | null>(null);
+
+  /**
+   * A Work card shows its demo in the viewer. When the viewer sits above the
+   * cards (below 1024 px) and is off screen, bring it into view so the change
+   * can be seen.
+   */
+  function showFromCard(index: number) {
+    select(index);
+    const box = viewerRef.current?.getBoundingClientRect();
+    if (box && (box.bottom < 0 || box.top > window.innerHeight * 0.5)) {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      viewerRef.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    }
+  }
+
   function openLightbox(from: HTMLElement, index = active) {
     opener.current = from;
     if (index !== active) select(index);
@@ -70,6 +86,7 @@ export function DemoShowcase({ variant }: Props) {
 
   const viewer = (
     <div
+      ref={viewerRef}
       role="group"
       aria-label={demoCopy.viewerLabel}
       className={cx(
@@ -195,17 +212,27 @@ export function DemoShowcase({ variant }: Props) {
               <article
                 key={d.id}
                 className={cx(
-                  "flex flex-col gap-2 rounded-card border-2 bg-white p-5 transition-colors",
-                  i === active ? "border-teal-700" : "border-line",
+                  "relative flex flex-col gap-2 rounded-card border-2 bg-white p-5 transition-colors",
+                  i === active ? "border-teal-700" : "border-line hover:border-ink-500",
                 )}
               >
-                <h3 className="m-0 text-h3 text-navy-900">{d.title}</h3>
+                <h3 className="m-0 text-h3 text-navy-900">
+                  {/* The title button covers the card; the links below sit above it. */}
+                  <button
+                    type="button"
+                    aria-pressed={i === active}
+                    onClick={() => showFromCard(i)}
+                    className="cursor-pointer border-0 bg-transparent p-0 text-left font-[inherit] text-inherit after:absolute after:inset-[-2px] after:rounded-card focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-offset-[3px] focus-visible:after:outline-teal-700"
+                  >
+                    {d.title}
+                  </button>
+                </h3>
                 <p className="m-0 text-body-sm">{d.text}</p>
                 <p className="m-0 text-small text-ink-500">
                   <span className="font-semibold text-navy-900">{demoCopy.builtWithLabel}</span>{" "}
                   <RichText value={d.builtWith} />
                 </p>
-                <div className="flex flex-wrap gap-x-5">
+                <div className="relative z-[1] flex flex-wrap gap-x-5 self-start">
                   <button
                     type="button"
                     onClick={(event) => openLightbox(event.currentTarget, i)}
