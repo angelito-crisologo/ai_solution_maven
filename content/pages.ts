@@ -384,7 +384,7 @@ export const about = {
       [
         "Power Platform applications built inside a bank.",
       ],
-      "Independent since 2024.",
+      "Independent since 2025.",
     ] as readonly RichText[],
   },
 } as const;
