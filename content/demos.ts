@@ -1,4 +1,4 @@
-import { ph, type ImageAsset, type RichText } from "./types";
+import type { ImageAsset, RichText } from "./types";
 
 /**
  * The demo applications, shared by the demo viewer on Home and Work. The first
@@ -24,7 +24,7 @@ export const demos: readonly Demo[] = [
     id: "floor-plans",
     title: "Floor plans",
     text: "House plans you can see in 2D with room sizes, furnished, and as a 3D model you can walk through. Pick your lot and see every plan that fits it.",
-    builtWith: "Python, React, Next.js",
+    builtWith: "Python, React, Next.js, Supabase",
     liveUrl: "https://artol-ai.vercel.app",
     images: [
       {
@@ -45,7 +45,7 @@ export const demos: readonly Demo[] = [
     id: "timesheet",
     title: "Timesheet",
     text: "Staff enter hours by job each week, in short steps. A reviewer checks the hours before they go to the client for approval.",
-    builtWith: ["Web application ", ph("confirm stack")],
+    builtWith: "React, Next.js",
     liveUrl: "https://sitehours.vercel.app",
     images: [
       {
@@ -86,7 +86,7 @@ export const demos: readonly Demo[] = [
     id: "asset-management",
     title: "Asset management",
     text: "Track equipment, calibration dates, work orders and who has what. Overdue items show first.",
-    builtWith: ["Power Apps, Dataverse, Copilot Studio ", ph("confirm")],
+    builtWith: "Power Apps, Dataverse, Copilot Studio",
     images: [
       {
         src: "/images/demo-asset-01.webp",
