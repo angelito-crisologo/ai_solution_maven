@@ -20,7 +20,7 @@ const liveLinkClass =
 /**
  * The demo viewer: ARIA tabs (roving tabindex, arrow keys, Home and End),
  * two screenshots per demo with thumbnails, a caption and a full-size
- * lightbox. Only the Timesheet tab shows "Open the live demo".
+ * lightbox. A demo with a public link shows "Open the live demo".
  */
 export function DemoShowcase({ variant }: Props) {
   const [active, setActive] = useState(0);
@@ -103,7 +103,7 @@ export function DemoShowcase({ variant }: Props) {
         aria-label={demoCopy.tabsLabel}
         onKeyDown={onTabKey}
         className={cx(
-          "grid grid-cols-3 gap-1 rounded-control border border-line p-1",
+          "grid grid-cols-2 gap-1 rounded-control two:grid-cols-4 border border-line p-1",
           home ? "bg-white" : "bg-surface",
         )}
       >

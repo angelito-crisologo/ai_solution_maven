@@ -1,13 +1,16 @@
 import { ph, type ImageAsset, type RichText } from "./types";
 
-/** The three demo applications, shared by the demo viewer on Home and Work. */
+/**
+ * The demo applications, shared by the demo viewer on Home and Work. The first
+ * one is the demo the viewer opens on.
+ */
 
 export type Demo = {
   readonly id: string;
   readonly title: string;
   readonly text: string;
   readonly builtWith: RichText;
-  /** Public demo link. Only the timesheet has one. */
+  /** Public demo link, when there is one. */
   readonly liveUrl?: string;
   /** Two screenshots, in the order the viewer shows them. */
   readonly images: readonly [ImageAsset, ImageAsset];
@@ -17,6 +20,27 @@ const W = 1600;
 const H = 1000;
 
 export const demos: readonly Demo[] = [
+  {
+    id: "floor-plans",
+    title: "Floor plans",
+    text: "House plans you can see in 2D with room sizes, furnished, and as a 3D model you can walk through. Pick your lot and see every plan that fits it.",
+    builtWith: ["Web application ", ph("confirm stack")],
+    liveUrl: "https://artol-ai.vercel.app",
+    images: [
+      {
+        src: "/images/demo-floorplan-01.webp",
+        alt: "Two house plans shown as 3D models: a two-bedroom bungalow and a four-bedroom two-storey house.",
+        width: W,
+        height: H,
+      },
+      {
+        src: "/images/demo-floorplan-02.webp",
+        alt: "2D floor plan of a two-bedroom house with room sizes in metres and square metres.",
+        width: W,
+        height: H,
+      },
+    ],
+  },
   {
     id: "timesheet",
     title: "Timesheet",

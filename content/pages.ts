@@ -31,7 +31,7 @@ export const meta = {
     path: "/work",
     title: "Work: working demos and my own products",
     description:
-      "Demos of timesheet, leave and asset management applications built with synthetic data, plus two products I built myself.",
+      "Demos of floor plan, timesheet, leave and asset management applications built with synthetic data, plus two products I built myself.",
   },
   about: {
     path: "/about",
