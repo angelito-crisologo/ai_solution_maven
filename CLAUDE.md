@@ -38,7 +38,7 @@ The one action the site drives is booking an intro call.
 - Only what is true and checkable. No invented testimonials, logos, numbers or client lists.
 - No client names or logos.
 - The floor plan demo (artol-ai.vercel.app) is the first demo in the viewer (owner decision, 29 Nov 2026).
-- Demos always carry the label "Demo, synthetic data".
+- Demos built with synthetic data carry the label "Demo, synthetic data". The floor plan demo does not (owner decision, 29 Nov 2026).
 - PlanSight AI and ScrumReady are products I built, not client work.
 - Publish only the business email, ABN 13 815 591 422 and "Adelaide, South Australia". No phone or street address.
 - Credentials link to the issuer; no certification numbers.

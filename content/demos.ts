@@ -10,6 +10,8 @@ export type Demo = {
   readonly title: string;
   readonly text: string;
   readonly builtWith: RichText;
+  /** Built with synthetic data: shows the "Demo, synthetic data" label. */
+  readonly synthetic: boolean;
   /** Public demo link, when there is one. */
   readonly liveUrl?: string;
   /** Two screenshots, in the order the viewer shows them. */
@@ -25,6 +27,7 @@ export const demos: readonly Demo[] = [
     title: "Floor plans",
     text: "House plans you can see in 2D with room sizes, furnished, and as a 3D model you can walk through. Pick your lot and see every plan that fits it.",
     builtWith: "Python, React, Next.js, Supabase",
+    synthetic: false,
     liveUrl: "https://artol-ai.vercel.app",
     images: [
       {
@@ -46,6 +49,7 @@ export const demos: readonly Demo[] = [
     title: "Timesheet",
     text: "Staff enter hours by job each week, in short steps. A reviewer checks the hours before they go to the client for approval.",
     builtWith: "React, Next.js",
+    synthetic: true,
     liveUrl: "https://sitehours.vercel.app",
     images: [
       {
@@ -67,6 +71,7 @@ export const demos: readonly Demo[] = [
     title: "Leave management",
     text: "Staff see their balances and request leave. Approvers see what is pending.",
     builtWith: "Power Apps, Dataverse",
+    synthetic: true,
     images: [
       {
         src: "/images/demo-leave-01.webp",
@@ -87,6 +92,7 @@ export const demos: readonly Demo[] = [
     title: "Asset management",
     text: "Track equipment, calibration dates, work orders and who has what. Overdue items show first.",
     builtWith: "Power Apps, Dataverse, Copilot Studio",
+    synthetic: true,
     images: [
       {
         src: "/images/demo-asset-01.webp",

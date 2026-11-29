@@ -94,9 +94,11 @@ export function DemoShowcase({ variant }: Props) {
         home ? "bg-surface" : "bg-white",
       )}
     >
-      <div className="flex min-h-[44px] flex-wrap items-center justify-between gap-2">
-        <DemoLabel />
-      </div>
+      {demo.synthetic ? (
+        <div className="flex min-h-[44px] flex-wrap items-center justify-between gap-2">
+          <DemoLabel />
+        </div>
+      ) : null}
 
       <div
         role="tablist"
