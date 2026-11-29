@@ -24,7 +24,7 @@ export const demos: readonly Demo[] = [
     id: "floor-plans",
     title: "Floor plans",
     text: "House plans you can see in 2D with room sizes, furnished, and as a 3D model you can walk through. Pick your lot and see every plan that fits it.",
-    builtWith: ["Web application ", ph("confirm stack")],
+    builtWith: "Python, React, Next.js",
     liveUrl: "https://artol-ai.vercel.app",
     images: [
       {
